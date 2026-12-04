@@ -1,0 +1,839 @@
+[
+ {
+  "id": "medium-001",
+  "level": "medium",
+  "skill": "strings",
+  "q": "Что выведет программа?\n\ns = \"python rocks\"\nprint(s[1] * s.index(\"n\"))",
+  "options": [
+   "55555",
+   "ppppp",
+   "yyyyy"
+  ],
+  "answer": "yyyyy",
+  "explain": "s[1] = \"y\", буква n стоит под индексом 5. Получаем yyyyy.",
+  "misconceptions": {
+   "55555": {
+    "code": "str-num",
+    "title": "Путает символ и число",
+    "hint": "s[1] = \"y\", буква n стоит под индексом 5. Получаем yyyyy."
+   },
+   "ppppp": {
+    "code": "index-one",
+    "title": "Считает индексы с 1, а не с 0",
+    "hint": "s[1] = \"y\", буква n стоит под индексом 5. Получаем yyyyy."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "8_3_2"
+  }
+ },
+ {
+  "id": "medium-002",
+  "level": "medium",
+  "skill": "strings",
+  "q": "Что выведет программа?\n\ns = \"ball\"\nr = \"\"\nfor item in s:\n    r = item.upper() + r\nprint(r)",
+  "options": [
+   "BALL",
+   "llab",
+   "LLAB"
+  ],
+  "answer": "LLAB",
+  "explain": "Каждая новая буква встаёт в начало, поэтому слово переворачивается: LLAB.",
+  "misconceptions": {
+   "BALL": {
+    "code": "str-order",
+    "title": "Перепутан порядок элементов",
+    "hint": "Каждая новая буква встаёт в начало, поэтому слово переворачивается: LLAB."
+   },
+   "llab": {
+    "code": "skip-step",
+    "title": "Пропущен один из шагов",
+    "hint": "Каждая новая буква встаёт в начало, поэтому слово переворачивается: LLAB."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "8_11_1"
+  }
+ },
+ {
+  "id": "medium-003",
+  "level": "medium",
+  "skill": "strings",
+  "q": "Что выведет программа?\n\ns = \"python rocks\"\nprint(s[7:11] * 3)",
+  "options": [
+   "rocksrocksrocks",
+   "rock rock rock",
+   "rockrockrock"
+  ],
+  "answer": "rockrockrock",
+  "explain": "Индекс 11 в срез не входит, пробелы не добавляются: rockrockrock.",
+  "misconceptions": {
+   "rocksrocksrocks": {
+    "code": "slice-end",
+    "title": "Думает, что срез включает правую границу",
+    "hint": "Индекс 11 в срез не входит, пробелы не добавляются: rockrockrock."
+   },
+   "rock rock rock": {
+    "code": "str-space",
+    "title": "Добавляет лишние пробелы",
+    "hint": "Индекс 11 в срез не входит, пробелы не добавляются: rockrockrock."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "8_5_2"
+  }
+ },
+ {
+  "id": "medium-004",
+  "level": "medium",
+  "skill": "strings",
+  "q": "Что выведет программа?\n\ndef f(text):\n    return text[-1] + text[:-1]\n\nprint(f(\"hellomyfriendear\"))",
+  "options": [
+   "raedneirfymolleh",
+   "hellomyfriendea",
+   "rhellomyfriendea"
+  ],
+  "answer": "rhellomyfriendea",
+  "explain": "Последняя буква переезжает в начало: rhellomyfriendea.",
+  "misconceptions": {
+   "hellomyfriendea": {
+    "code": "skip-step",
+    "title": "Пропущен один из шагов",
+    "hint": "Последняя буква переезжает в начало: rhellomyfriendea."
+   },
+   "raedneirfymolleh": {
+    "code": "str-rev",
+    "title": "Переворачивает всю строку",
+    "hint": "Последняя буква переезжает в начало: rhellomyfriendea."
+   }
+  },
+  "source": {
+   "name": "CRUXEval",
+   "url": "https://github.com/facebookresearch/cruxeval",
+   "license": "MIT",
+   "ref": "668"
+  }
+ },
+ {
+  "id": "medium-005",
+  "level": "medium",
+  "skill": "strings",
+  "q": "Что выведет программа?\n\ndef f(text, delim):\n    return text[:text[::-1].find(delim)][::-1]\n\nprint(f(\"dsj osq wi w\", \" \"))",
+  "options": [
+   "d",
+   "w",
+   "dsj"
+  ],
+  "answer": "d",
+  "explain": "В перевёрнутой строке пробел стоит под индексом 1. Берём text[:1], это d.",
+  "misconceptions": {
+   "w": {
+    "code": "str-order",
+    "title": "Перепутан порядок элементов",
+    "hint": "В перевёрнутой строке пробел стоит под индексом 1. Берём text[:1], это d."
+   },
+   "dsj": {
+    "code": "slice-misread",
+    "title": "Неверно определяет границы среза",
+    "hint": "В перевёрнутой строке пробел стоит под индексом 1. Берём text[:1], это d."
+   }
+  },
+  "source": {
+   "name": "CRUXEval",
+   "url": "https://github.com/facebookresearch/cruxeval",
+   "license": "MIT",
+   "ref": "500"
+  }
+ },
+ {
+  "id": "medium-006",
+  "level": "medium",
+  "skill": "functions",
+  "q": "Что вернёт эта функция?\n\ndef add(x, y, z):\n    print(x + y + z)",
+  "options": [
+   "Сумму x + y + z",
+   "None",
+   "Текст «x + y + z»"
+  ],
+  "answer": "None",
+  "explain": "print только показывает сумму. return нет, поэтому функция возвращает None.",
+  "misconceptions": {
+   "Сумму x + y + z": {
+    "code": "print-return",
+    "title": "Путает print и return",
+    "hint": "print только показывает сумму. return нет, поэтому функция возвращает None."
+   },
+   "Текст «x + y + z»": {
+    "code": "expr-text",
+    "title": "Принимает выражение за текст",
+    "hint": "print только показывает сумму. return нет, поэтому функция возвращает None."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "5_2_2"
+  }
+ },
+ {
+  "id": "medium-007",
+  "level": "medium",
+  "skill": "functions",
+  "q": "Что не так с этой функцией?\n\ndef add(x, y, z):\n    return x + y + z\n    print(\"Ответ:\", x + y + z)",
+  "options": [
+   "Функция не может вернуть число",
+   "print никогда не выполнится",
+   "print нельзя писать в функции"
+  ],
+  "answer": "print никогда не выполнится",
+  "explain": "После return функция сразу заканчивается, строки ниже не работают.",
+  "misconceptions": {
+   "print нельзя писать в функции": {
+    "code": "func-rule",
+    "title": "Неверно понимает правила функций",
+    "hint": "После return функция сразу заканчивается, строки ниже не работают."
+   },
+   "Функция не может вернуть число": {
+    "code": "func-rule",
+    "title": "Неверно понимает правила функций",
+    "hint": "После return функция сразу заканчивается, строки ниже не работают."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "5_2_1"
+  }
+ },
+ {
+  "id": "medium-008",
+  "level": "medium",
+  "skill": "functions",
+  "q": "Что выведет программа?\n\ndef square(x):\n    for counter in range(x):\n        total = 0\n        total = total + x\n    return total\n\nprint(square(4))",
+  "options": [
+   "0",
+   "16",
+   "4"
+  ],
+  "answer": "4",
+  "explain": "total обнуляется на каждом шаге, поэтому остаётся только последнее прибавление: 4.",
+  "misconceptions": {
+   "16": {
+    "code": "acc-reset",
+    "title": "Не замечает, что сумма обнуляется в цикле",
+    "hint": "total обнуляется на каждом шаге, поэтому остаётся только последнее прибавление: 4."
+   },
+   "0": {
+    "code": "acc-reset",
+    "title": "Не замечает, что сумма обнуляется в цикле",
+    "hint": "total обнуляется на каждом шаге, поэтому остаётся только последнее прибавление: 4."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "5_4_1"
+  }
+ },
+ {
+  "id": "medium-009",
+  "level": "medium",
+  "skill": "functions",
+  "q": "Что выведет программа?\n\ndef pow(b, p):\n    return b ** p\n\ndef square(x):\n    return pow(x, 2)\n\nprint(square(5))",
+  "options": [
+   "25",
+   "10",
+   "32"
+  ],
+  "answer": "25",
+  "explain": "square(5) вызывает pow(5, 2), это 5 ** 2 = 25.",
+  "misconceptions": {
+   "32": {
+    "code": "var-mix",
+    "title": "Путает переменные",
+    "hint": "square(5) вызывает pow(5, 2), это 5 ** 2 = 25."
+   },
+   "10": {
+    "code": "wrong-op",
+    "title": "Перепутана операция",
+    "hint": "square(5) вызывает pow(5, 2), это 5 ** 2 = 25."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "5_6_2"
+  }
+ },
+ {
+  "id": "medium-010",
+  "level": "medium",
+  "skill": "nested",
+  "q": "Сколько раз напечатается «Привет»?\n\ndef hello(x, y):\n    for h in range(y):\n        print(\"Привет\")\n        for i in range(x):\n            print(\"Привет\")\n\nhello(5, 3)",
+  "options": [
+   "15",
+   "18",
+   "8"
+  ],
+  "answer": "18",
+  "explain": "На каждом из 3 шагов печатается 1 + 5 = 6 раз. Всего 18.",
+  "misconceptions": {
+   "15": {
+    "code": "skip-step",
+    "title": "Пропущен один из шагов",
+    "hint": "На каждом из 3 шагов печатается 1 + 5 = 6 раз. Всего 18."
+   },
+   "8": {
+    "code": "loop-add",
+    "title": "Складывает повторы вместо умножения",
+    "hint": "На каждом из 3 шагов печатается 1 + 5 = 6 раз. Всего 18."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "mc07_8_2"
+  }
+ },
+ {
+  "id": "medium-011",
+  "level": "medium",
+  "skill": "nested",
+  "q": "Что выведет программа?\n\nfor i in range(3):\n    for j in range(2):\n        print(i, j, end=\"; \")",
+  "options": [
+   "0 0; 0 1; 1 0; 1 1; 2 0; 2 1;",
+   "0 0; 0 1; 0 2; 1 0; 1 1; 1 2;",
+   "0 0; 1 0; 2 0; 0 1; 1 1; 2 1;"
+  ],
+  "answer": "0 0; 0 1; 1 0; 1 1; 2 0; 2 1;",
+  "explain": "Для каждого i внутренний цикл проходит полностью: 0 0; 0 1; 1 0; 1 1; 2 0; 2 1;",
+  "misconceptions": {
+   "0 0; 1 0; 2 0; 0 1; 1 1; 2 1;": {
+    "code": "loop-swap",
+    "title": "Путает внешний и внутренний цикл",
+    "hint": "Для каждого i внутренний цикл проходит полностью: 0 0; 0 1; 1 0; 1 1; 2 0; 2 1;"
+   },
+   "0 0; 0 1; 0 2; 1 0; 1 1; 1 2;": {
+    "code": "loop-swap",
+    "title": "Путает внешний и внутренний цикл",
+    "hint": "Для каждого i внутренний цикл проходит полностью: 0 0; 0 1; 1 0; 1 1; 2 0; 2 1;"
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "7_8_3_1"
+  }
+ },
+ {
+  "id": "medium-012",
+  "level": "medium",
+  "skill": "nested",
+  "q": "Что выведет программа?\n\ndef f(nums, target):\n    count = 0\n    for n1 in nums:\n        for n2 in nums:\n            count += (n1 + n2 == target)\n    return count\n\nprint(f([1, 2, 3], 4))",
+  "options": [
+   "3",
+   "9",
+   "2"
+  ],
+  "answer": "3",
+  "explain": "Подходят пары (1, 3), (2, 2) и (3, 1). Их 3.",
+  "misconceptions": {
+   "2": {
+    "code": "pair-once",
+    "title": "Считает каждую пару только один раз",
+    "hint": "Подходят пары (1, 3), (2, 2) и (3, 1). Их 3."
+   },
+   "9": {
+    "code": "if-ignored",
+    "title": "Забывает про условие внутри цикла",
+    "hint": "Подходят пары (1, 3), (2, 2) и (3, 1). Их 3."
+   }
+  },
+  "source": {
+   "name": "CRUXEval",
+   "url": "https://github.com/facebookresearch/cruxeval",
+   "license": "MIT",
+   "ref": "274"
+  }
+ },
+ {
+  "id": "medium-013",
+  "level": "medium",
+  "skill": "nested",
+  "q": "Что выведет программа?\n\ndef f(a, start, end):\n    count = 0\n    for i in range(start, end):\n        for j in range(i, end):\n            if a[i] != a[j]:\n                count += 1\n    return count\n\nprint(f([1, 2, 4, 3, 2, 1], 0, 3))",
+  "options": [
+   "3",
+   "9",
+   "6"
+  ],
+  "answer": "3",
+  "explain": "Сравниваются только 1, 2 и 4. Различных пар 3.",
+  "misconceptions": {
+   "6": {
+    "code": "if-ignored",
+    "title": "Забывает про условие внутри цикла",
+    "hint": "Сравниваются только 1, 2 и 4. Различных пар 3."
+   },
+   "9": {
+    "code": "loop-const",
+    "title": "Думает, что i не меняется в цикле",
+    "hint": "Сравниваются только 1, 2 и 4. Различных пар 3."
+   }
+  },
+  "source": {
+   "name": "CRUXEval",
+   "url": "https://github.com/facebookresearch/cruxeval",
+   "license": "MIT",
+   "ref": "793"
+  }
+ },
+ {
+  "id": "medium-014",
+  "level": "medium",
+  "skill": "nested",
+  "q": "Что выведет программа?\n\ndef f(phrase):\n    ans = 0\n    for w in phrase.split():\n        for ch in w:\n            if ch == \"0\":\n                ans += 1\n    return ans\n\nprint(f(\"aboba 212 has 0 digits\"))",
+  "options": [
+   "4",
+   "5",
+   "1"
+  ],
+  "answer": "1",
+  "explain": "Считаются только символы \"0\", а не все цифры и не слова. Такой символ 1.",
+  "misconceptions": {
+   "4": {
+    "code": "cond-misread",
+    "title": "Неверно читает условие",
+    "hint": "Считаются только символы \"0\", а не все цифры и не слова. Такой символ 1."
+   },
+   "5": {
+    "code": "cond-misread",
+    "title": "Неверно читает условие",
+    "hint": "Считаются только символы \"0\", а не все цифры и не слова. Такой символ 1."
+   }
+  },
+  "source": {
+   "name": "CRUXEval",
+   "url": "https://github.com/facebookresearch/cruxeval",
+   "license": "MIT",
+   "ref": "157"
+  }
+ },
+ {
+  "id": "medium-015",
+  "level": "medium",
+  "skill": "search",
+  "q": "Что выведет программа?\n\na = [5, 2, 1, 4, 9, 10]\nmin_value = 0\nfor item in a:\n    if item < min_value:\n        min_value = item\nprint(min_value)",
+  "options": [
+   "1",
+   "10",
+   "0"
+  ],
+  "answer": "0",
+  "explain": "Все числа больше начального значения, поэтому min_value так и остаётся 0.",
+  "misconceptions": {
+   "1": {
+    "code": "init-value",
+    "title": "Не замечает неудачное начальное значение",
+    "hint": "Все числа больше начального значения, поэтому min_value так и остаётся 0."
+   },
+   "10": {
+    "code": "compare-misread",
+    "title": "Числа сравнены неверно",
+    "hint": "Все числа больше начального значения, поэтому min_value так и остаётся 0."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "7_10_2"
+  }
+ },
+ {
+  "id": "medium-016",
+  "level": "medium",
+  "skill": "search",
+  "q": "Идём по списку [15, 18, 2, 19, 18, 0, 8, 14, 19, 14] по порядку и ищем 18. Сколько чисел проверим?",
+  "options": [
+   "2",
+   "10",
+   "5"
+  ],
+  "answer": "2",
+  "explain": "Первое число 18 стоит на втором месте, дальше искать не нужно.",
+  "misconceptions": {
+   "5": {
+    "code": "search-nostop",
+    "title": "Не останавливается на первом совпадении",
+    "hint": "Первое число 18 стоит на втором месте, дальше искать не нужно."
+   },
+   "10": {
+    "code": "search-nostop",
+    "title": "Не останавливается на первом совпадении",
+    "hint": "Первое число 18 стоит на втором месте, дальше искать не нужно."
+   }
+  },
+  "source": {
+   "name": "Problem Solving with Algorithms and Data Structures",
+   "url": "https://github.com/RunestoneInteractive/pythonds",
+   "license": "CC BY-NC-SA 4.0",
+   "ref": "SRCH_1"
+  }
+ },
+ {
+  "id": "medium-017",
+  "level": "medium",
+  "skill": "search",
+  "q": "Список отсортирован: [3, 5, 6, 8, 11, 12, 14, 15, 17, 18]. Идём по порядку и ищем 13. Сколько чисел проверим, чтобы понять, что его нет?",
+  "options": [
+   "7",
+   "10",
+   "6"
+  ],
+  "answer": "7",
+  "explain": "Седьмое число 14 уже больше 13, дальше искать нет смысла.",
+  "misconceptions": {
+   "10": {
+    "code": "search-sorted",
+    "title": "Не использует то, что список отсортирован",
+    "hint": "Седьмое число 14 уже больше 13, дальше искать нет смысла."
+   },
+   "6": {
+    "code": "loop-off-by-one",
+    "title": "Ошибка на единицу (off-by-one)",
+    "hint": "Седьмое число 14 уже больше 13, дальше искать нет смысла."
+   }
+  },
+  "source": {
+   "name": "Problem Solving with Algorithms and Data Structures",
+   "url": "https://github.com/RunestoneInteractive/pythonds",
+   "license": "CC BY-NC-SA 4.0",
+   "ref": "SRCH_2"
+  }
+ },
+ {
+  "id": "medium-018",
+  "level": "medium",
+  "skill": "search",
+  "q": "Что выведет программа?\n\ndef f(a, num):\n    a.append(num)\n    return a.index(max(a[:-1]))\n\nprint(f([-1, 12, -6, -2], -1))",
+  "options": [
+   "12",
+   "2",
+   "1"
+  ],
+  "answer": "1",
+  "explain": "Наибольшее число 12, а функция возвращает его индекс, то есть 1.",
+  "misconceptions": {
+   "12": {
+    "code": "index-value",
+    "title": "Путает индекс и значение",
+    "hint": "Наибольшее число 12, а функция возвращает его индекс, то есть 1."
+   },
+   "2": {
+    "code": "index-one",
+    "title": "Считает индексы с 1, а не с 0",
+    "hint": "Наибольшее число 12, а функция возвращает его индекс, то есть 1."
+   }
+  },
+  "source": {
+   "name": "CRUXEval",
+   "url": "https://github.com/facebookresearch/cruxeval",
+   "license": "MIT",
+   "ref": "615"
+  }
+ },
+ {
+  "id": "medium-019",
+  "level": "medium",
+  "skill": "search",
+  "q": "Что выведет программа?\n\ndef f(text):\n    return max(text.find(ch) for ch in \"aeiou\")\n\nprint(f(\"qsqgijwmmhbchoj\"))",
+  "options": [
+   "4",
+   "13",
+   "14"
+  ],
+  "answer": "13",
+  "explain": "i стоит под индексом 4, o под индексом 13, остальных гласных нет. Наибольший индекс 13.",
+  "misconceptions": {
+   "4": {
+    "code": "search-first",
+    "title": "Берёт первое найденное вместо наибольшего",
+    "hint": "i стоит под индексом 4, o под индексом 13, остальных гласных нет. Наибольший индекс 13."
+   },
+   "14": {
+    "code": "index-one",
+    "title": "Считает индексы с 1, а не с 0",
+    "hint": "i стоит под индексом 4, o под индексом 13, остальных гласных нет. Наибольший индекс 13."
+   }
+  },
+  "source": {
+   "name": "CRUXEval",
+   "url": "https://github.com/facebookresearch/cruxeval",
+   "license": "MIT",
+   "ref": "565"
+  }
+ },
+ {
+  "id": "medium-020",
+  "level": "medium",
+  "skill": "dicts",
+  "q": "Что выведет программа?\n\nd = {\"cat\": 12, \"dog\": 6, \"elephant\": 23, \"bear\": 20}\ne = d\ne[\"elephant\"] = 999\nprint(d[\"elephant\"])",
+  "options": [
+   "23",
+   "999",
+   "None"
+  ],
+  "answer": "999",
+  "explain": "d и e — это один и тот же словарь, поэтому 999.",
+  "misconceptions": {
+   "23": {
+    "code": "dict-copy",
+    "title": "Думает, что присваивание копирует словарь",
+    "hint": "d и e — это один и тот же словарь, поэтому 999."
+   },
+   "None": {
+    "code": "dict-copy",
+    "title": "Думает, что присваивание копирует словарь",
+    "hint": "d и e — это один и тот же словарь, поэтому 999."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "11_4_1"
+  }
+ },
+ {
+  "id": "medium-021",
+  "level": "medium",
+  "skill": "dicts",
+  "q": "Что выведет программа?\n\nd = {\"cat\": 12, \"dog\": 6, \"elephant\": 23, \"bear\": 20}\nkeys = list(d.keys())\nkeys.sort()\nprint(keys[3])",
+  "options": [
+   "bear",
+   "dog",
+   "elephant"
+  ],
+  "answer": "elephant",
+  "explain": "После сортировки: bear, cat, dog, elephant. Под индексом 3 стоит elephant.",
+  "misconceptions": {
+   "dog": {
+    "code": "index-one",
+    "title": "Считает индексы с 1, а не с 0",
+    "hint": "После сортировки: bear, cat, dog, elephant. Под индексом 3 стоит elephant."
+   },
+   "bear": {
+    "code": "skip-step",
+    "title": "Пропущен один из шагов",
+    "hint": "После сортировки: bear, cat, dog, elephant. Под индексом 3 стоит elephant."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "11_3_1"
+  }
+ },
+ {
+  "id": "medium-022",
+  "level": "medium",
+  "skill": "dicts",
+  "q": "Что выведет программа?\n\ntotal = 0\nd = {\"cat\": 12, \"dog\": 6, \"elephant\": 23, \"bear\": 20}\nfor key in d:\n    if len(key) > 3:\n        total = total + d[key]\nprint(total)",
+  "options": [
+   "61",
+   "18",
+   "43"
+  ],
+  "answer": "43",
+  "explain": "Длиннее трёх букв elephant и bear: 23 + 20 = 43.",
+  "misconceptions": {
+   "61": {
+    "code": "if-ignored",
+    "title": "Забывает про условие внутри цикла",
+    "hint": "Длиннее трёх букв elephant и bear: 23 + 20 = 43."
+   },
+   "18": {
+    "code": "if-wrong",
+    "title": "Выбрана не та ветка",
+    "hint": "Длиннее трёх букв elephant и bear: 23 + 20 = 43."
+   }
+  },
+  "source": {
+   "name": "How to Think Like a Computer Scientist",
+   "url": "https://github.com/RunestoneInteractive/thinkcspy",
+   "license": "GFDL 1.3",
+   "ref": "11_3_5"
+  }
+ },
+ {
+  "id": "medium-023",
+  "level": "medium",
+  "skill": "dicts",
+  "q": "Что выведет программа?\n\ndef f(d, k):\n    new = {}\n    for key, val in d.items():\n        if key < k:\n            new[key] = val\n    return new\n\nprint(f({1: 2, 2: 4, 3: 3}, 3))",
+  "options": [
+   "{1: 2}",
+   "{1: 2, 2: 4}",
+   "{1: 2, 2: 4, 3: 3}"
+  ],
+  "answer": "{1: 2, 2: 4}",
+  "explain": "Остаются ключи меньше 3: {1: 2, 2: 4}.",
+  "misconceptions": {
+   "{1: 2, 2: 4, 3: 3}": {
+    "code": "compare-inclusive",
+    "title": "Думает, что > и < включают равенство",
+    "hint": "Остаются ключи меньше 3: {1: 2, 2: 4}."
+   },
+   "{1: 2}": {
+    "code": "key-value",
+    "title": "Путает ключ и значение",
+    "hint": "Остаются ключи меньше 3: {1: 2, 2: 4}."
+   }
+  },
+  "source": {
+   "name": "CRUXEval",
+   "url": "https://github.com/facebookresearch/cruxeval",
+   "license": "MIT",
+   "ref": "265"
+  }
+ },
+ {
+  "id": "medium-024",
+  "level": "medium",
+  "skill": "dicts",
+  "q": "Что выведет программа?\n\ndef f(parts):\n    return list(dict(parts).values())\n\nprint(f([(\"u\", 1), (\"s\", 7), (\"u\", -5)]))",
+  "options": [
+   "[-5, 7]",
+   "[1, 7, -5]",
+   "[1, 7]"
+  ],
+  "answer": "[-5, 7]",
+  "explain": "Ключ u повторился, его значение заменилось на −5: [-5, 7].",
+  "misconceptions": {
+   "[1, 7, -5]": {
+    "code": "dict-dup",
+    "title": "Думает, что повтор ключа создаёт новую запись",
+    "hint": "Ключ u повторился, его значение заменилось на −5: [-5, 7]."
+   },
+   "[1, 7]": {
+    "code": "dict-first",
+    "title": "Думает, что остаётся первое значение ключа",
+    "hint": "Ключ u повторился, его значение заменилось на −5: [-5, 7]."
+   }
+  },
+  "source": {
+   "name": "CRUXEval",
+   "url": "https://github.com/facebookresearch/cruxeval",
+   "license": "MIT",
+   "ref": "627"
+  }
+ },
+ {
+  "id": "medium-025",
+  "level": "medium",
+  "skill": "sorting",
+  "q": "Список [19, 1, 9, 7, 3, 10, 13, 15, 8, 12] сортируют пузырьком. Каким он станет после трёх полных проходов?",
+  "options": [
+   "[1, 9, 19, 7, 3, 10, 13, 15, 8, 12]",
+   "[1, 3, 7, 9, 10, 8, 12, 13, 15, 19]",
+   "[1, 7, 3, 9, 10, 13, 8, 12, 15, 19]"
+  ],
+  "answer": "[1, 3, 7, 9, 10, 8, 12, 13, 15, 19]",
+  "explain": "За каждый проход на своё место в конце встаёт одно наибольшее число: 19, 15, 13.",
+  "misconceptions": {
+   "[1, 7, 3, 9, 10, 13, 8, 12, 15, 19]": {
+    "code": "loop-off-by-one",
+    "title": "Ошибка на единицу (off-by-one)",
+    "hint": "За каждый проход на своё место в конце встаёт одно наибольшее число: 19, 15, 13."
+   },
+   "[1, 9, 19, 7, 3, 10, 13, 15, 8, 12]": {
+    "code": "pass-swap",
+    "title": "Путает проходы и отдельные обмены",
+    "hint": "За каждый проход на своё место в конце встаёт одно наибольшее число: 19, 15, 13."
+   }
+  },
+  "source": {
+   "name": "Problem Solving with Algorithms and Data Structures",
+   "url": "https://github.com/RunestoneInteractive/pythonds",
+   "license": "CC BY-NC-SA 4.0",
+   "ref": "sort_1"
+  }
+ },
+ {
+  "id": "medium-026",
+  "level": "medium",
+  "skill": "sorting",
+  "q": "Список [11, 7, 12, 14, 19, 1, 6, 18, 8, 20] сортируют выбором: каждый проход ставит наибольшее число в конец. Каким он станет после трёх проходов?",
+  "options": [
+   "[11, 7, 12, 14, 1, 6, 8, 18, 19, 20]",
+   "[11, 7, 12, 14, 8, 1, 6, 18, 19, 20]",
+   "[7, 11, 12, 1, 6, 14, 8, 18, 19, 20]"
+  ],
+  "answer": "[11, 7, 12, 14, 8, 1, 6, 18, 19, 20]",
+  "explain": "20 уже на месте, 19 меняется местами с 8, 18 уже на месте.",
+  "misconceptions": {
+   "[11, 7, 12, 14, 1, 6, 8, 18, 19, 20]": {
+    "code": "sort-other",
+    "title": "Применяет другую сортировку",
+    "hint": "20 уже на месте, 19 меняется местами с 8, 18 уже на месте."
+   },
+   "[7, 11, 12, 1, 6, 14, 8, 18, 19, 20]": {
+    "code": "sort-other",
+    "title": "Применяет другую сортировку",
+    "hint": "20 уже на месте, 19 меняется местами с 8, 18 уже на месте."
+   }
+  },
+  "source": {
+   "name": "Problem Solving with Algorithms and Data Structures",
+   "url": "https://github.com/RunestoneInteractive/pythonds",
+   "license": "CC BY-NC-SA 4.0",
+   "ref": "sort_2"
+  }
+ },
+ {
+  "id": "medium-027",
+  "level": "medium",
+  "skill": "sorting",
+  "q": "Список [15, 5, 4, 18, 12, 19, 14, 10, 8, 20] сортируют вставками. Каким он станет после трёх проходов?",
+  "options": [
+   "[4, 5, 15, 18, 12, 19, 14, 10, 8, 20]",
+   "[15, 5, 4, 10, 12, 8, 14, 18, 19, 20]",
+   "[4, 5, 12, 15, 14, 10, 8, 18, 19, 20]"
+  ],
+  "answer": "[4, 5, 15, 18, 12, 19, 14, 10, 8, 20]",
+  "explain": "После трёх вставок упорядочены первые четыре числа, остальные не тронуты.",
+  "misconceptions": {
+   "[15, 5, 4, 10, 12, 8, 14, 18, 19, 20]": {
+    "code": "sort-other",
+    "title": "Применяет другую сортировку",
+    "hint": "После трёх вставок упорядочены первые четыре числа, остальные не тронуты."
+   },
+   "[4, 5, 12, 15, 14, 10, 8, 18, 19, 20]": {
+    "code": "sort-other",
+    "title": "Применяет другую сортировку",
+    "hint": "После трёх вставок упорядочены первые четыре числа, остальные не тронуты."
+   }
+  },
+  "source": {
+   "name": "Problem Solving with Algorithms and Data Structures",
+   "url": "https://github.com/RunestoneInteractive/pythonds",
+   "license": "CC BY-NC-SA 4.0",
+   "ref": "sort_3"
+  }
+ }
+]
